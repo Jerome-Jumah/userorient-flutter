@@ -108,5 +108,6 @@ void main() {
     await tester.tap(find.text('Open'));
     await tester.pumpAndSettle();
     expect(find.text('dark'), findsOneWidget);
+    debugDefaultTargetPlatformOverride = null;
   });
 }
