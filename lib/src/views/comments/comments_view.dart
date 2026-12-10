@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_svg/svg.dart';
 
 import 'package:userorient_flutter/src/logic/l10n.dart';
@@ -17,10 +17,7 @@ import 'package:userorient_flutter/src/widgets/styled_loading_indicator.dart';
 class CommentsView extends StatefulWidget {
   final Feature feature;
 
-  const CommentsView({
-    super.key,
-    required this.feature,
-  });
+  const CommentsView({super.key, required this.feature});
 
   @override
   State<CommentsView> createState() => CommentsViewState();
@@ -64,14 +61,10 @@ class CommentsViewState extends State<CommentsView> {
                   return ListView(
                     padding: const EdgeInsets.fromLTRB(16, 8, 16, 16),
                     children: [
-                      FeatureCard.full(
-                        widget.feature,
-                      ),
+                      FeatureCard.full(widget.feature),
                       if (value == null) ...[
                         const SizedBox(height: 48),
-                        const Center(
-                          child: StyledLoadingIndicator(),
-                        ),
+                        const Center(child: StyledLoadingIndicator()),
                       ] else if (value.isEmpty) ...[
                         const SizedBox(height: 64),
                         Center(
@@ -123,10 +116,7 @@ class CommentsViewState extends State<CommentsView> {
                             ],
                           ),
                           if (i < value.length - 1)
-                            Divider(
-                              color: context.borderColor,
-                              height: 32,
-                            ),
+                            Divider(color: context.borderColor, height: 32),
                         ],
                       ],
                     ],
@@ -148,9 +138,7 @@ class CommentsViewState extends State<CommentsView> {
               child: Column(
                 children: [
                   const SizedBox(height: 16),
-                  CommentTextField(
-                    featureId: widget.feature.id,
-                  ),
+                  CommentTextField(featureId: widget.feature.id),
                   const BottomPadding(),
                 ],
               ),

@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter/services.dart';
 
 import 'package:userorient_flutter/src/logic/l10n.dart';
@@ -21,9 +21,7 @@ class BoardTabs extends StatelessWidget {
       decoration: BoxDecoration(
         color: context.tabsBackgroundColor,
         borderRadius: BorderRadius.circular(10),
-        border: Border.all(
-          color: context.borderColor,
-        ),
+        border: Border.all(color: context.borderColor),
       ),
       child: Row(
         mainAxisSize: MainAxisSize.min,

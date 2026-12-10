@@ -1,11 +1,13 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 /// Custom color overrides for a single brightness mode.
 class UserOrientColors {
+  final ColorScheme? colorScheme;
   final Color? backgroundColor;
   final Color? accentColor;
 
   const UserOrientColors({
+    this.colorScheme,
     this.backgroundColor,
     this.accentColor,
   });
@@ -16,8 +18,5 @@ class UserOrientTheme {
   final UserOrientColors? light;
   final UserOrientColors? dark;
 
-  const UserOrientTheme({
-    this.light,
-    this.dark,
-  });
+  const UserOrientTheme({this.light, this.dark});
 }

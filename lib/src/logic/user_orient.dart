@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:userorient_flutter/src/logic/feedback_meta_data.dart';
@@ -46,9 +46,7 @@ class UserOrient {
   /// Configure the UserOrient SDK. This method must be called before using the SDK.
   ///
   /// [apiKey] is the API Key from the UserOrient dashboard.
-  static void configure({
-    required String apiKey,
-  }) {
+  static void configure({required String apiKey}) {
     _apiKey = apiKey;
   }
 
@@ -153,10 +151,7 @@ class UserOrient {
 
       await _fetchAndSetFeatures();
 
-      logUO(
-        'Initialization completed for project $_apiKey',
-        emoji: '✅',
-      );
+      logUO('Initialization completed for project $_apiKey', emoji: '✅');
 
       await prefs.setString('user_orient_project_id', _apiKey!);
 
@@ -190,8 +185,9 @@ class UserOrient {
       if (f.id == feature.id) {
         return feature.copyWith(
           voted: !feature.voted,
-          voteCount:
-              feature.voted ? feature.voteCount - 1 : feature.voteCount + 1,
+          voteCount: feature.voted
+              ? feature.voteCount - 1
+              : feature.voteCount + 1,
         );
       }
 

@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 import 'package:userorient_flutter/src/logic/user_orient.dart';
 import 'package:userorient_flutter/src/models/feature.dart';
@@ -19,11 +19,7 @@ class BoardList extends StatelessWidget {
         child: Column(
           children: [
             ListView.separated(
-              padding: const EdgeInsets.only(
-                left: 16,
-                right: 16,
-                top: 8,
-              ),
+              padding: const EdgeInsets.only(left: 16, right: 16, top: 8),
               shrinkWrap: true,
               physics: const NeverScrollableScrollPhysics(),
               cacheExtent: features.length * 80,
@@ -31,16 +27,10 @@ class BoardList extends StatelessWidget {
               itemBuilder: (context, index) {
                 final Feature feature = features[index];
 
-                return FeatureCard(
-                  feature,
-                  isShimmer: feature.isSkeleton,
-                );
+                return FeatureCard(feature, isShimmer: feature.isSkeleton);
               },
               separatorBuilder: (context, index) {
-                return Divider(
-                  color: context.borderColor,
-                  height: 1,
-                );
+                return Divider(color: context.borderColor, height: 1);
               },
             ),
             ValueListenableBuilder<Project?>(
@@ -52,10 +42,7 @@ class BoardList extends StatelessWidget {
 
                 return const Column(
                   mainAxisSize: MainAxisSize.min,
-                  children: [
-                    SizedBox(height: 32),
-                    Watermark(),
-                  ],
+                  children: [SizedBox(height: 32), Watermark()],
                 );
               },
             ),

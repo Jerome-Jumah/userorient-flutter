@@ -1,5 +1,5 @@
 import 'package:flutter/foundation.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 import 'package:userorient_flutter/src/models/feature.dart';
 import 'package:userorient_flutter/src/utilities/build_context_extensions.dart';
@@ -79,8 +79,10 @@ class _BoardViewState extends State<BoardView>
 
   @override
   Widget build(BuildContext context) {
-    final bool isMobile = [TargetPlatform.android, TargetPlatform.iOS]
-        .contains(defaultTargetPlatform);
+    final bool isMobile = [
+      TargetPlatform.android,
+      TargetPlatform.iOS,
+    ].contains(defaultTargetPlatform);
 
     return LocalizationsOverrider(
       child: Scaffold(
@@ -101,8 +103,9 @@ class _BoardViewState extends State<BoardView>
             },
           ),
           centerTitle: true,
-          leading:
-              isMobile ? const StyledBackButton() : const StyledCloseButton(),
+          leading: isMobile
+              ? const StyledBackButton()
+              : const StyledCloseButton(),
         ),
         body: NotificationListener<ScrollNotification>(
           onNotification: _handleScrollNotification,
@@ -121,12 +124,11 @@ class _BoardViewState extends State<BoardView>
 
                         final List<Feature> sortedFeatures = features.toList()
                           ..removeWhere((feature) {
-                            final bool isCompleted = feature.labels?.any(
-                                  (label) {
-                                    return label.id ==
-                                        '07d82cf0-51ea-45d5-b274-59edb1b11a20';
-                                  },
-                                ) ??
+                            final bool isCompleted =
+                                feature.labels?.any((label) {
+                                  return label.id ==
+                                      '07d82cf0-51ea-45d5-b274-59edb1b11a20';
+                                }) ??
                                 false;
 
                             return _index == 0 ? isCompleted : !isCompleted;

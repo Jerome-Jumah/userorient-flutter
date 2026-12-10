@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_svg/svg.dart';
 
 import 'package:userorient_flutter/src/logic/l10n.dart';
@@ -9,10 +9,7 @@ import 'package:userorient_flutter/src/utilities/date_time_extensions.dart';
 class CommentReply extends StatelessWidget {
   final Comment comment;
 
-  const CommentReply({
-    super.key,
-    required this.comment,
-  });
+  const CommentReply({super.key, required this.comment});
 
   @override
   Widget build(BuildContext context) {
@@ -22,15 +19,10 @@ class CommentReply extends StatelessWidget {
         padding: const EdgeInsets.only(left: 24),
         decoration: BoxDecoration(
           border: Border(
-            left: BorderSide(
-              color: context.borderColor,
-              width: 2,
-            ),
+            left: BorderSide(color: context.borderColor, width: 2),
           ),
         ),
-        child: CommentItem.developer(
-          comment: comment.replies.first,
-        ),
+        child: CommentItem.developer(comment: comment.replies.first),
       ),
     );
   }
@@ -39,15 +31,10 @@ class CommentReply extends StatelessWidget {
 class CommentItem extends StatelessWidget {
   final Comment comment;
 
-  const CommentItem({
-    super.key,
-    required this.comment,
-  }) : _isDeveloper = false;
+  const CommentItem({super.key, required this.comment}) : _isDeveloper = false;
 
-  const CommentItem.developer({
-    super.key,
-    required this.comment,
-  }) : _isDeveloper = true;
+  const CommentItem.developer({super.key, required this.comment})
+    : _isDeveloper = true;
 
   final bool _isDeveloper;
 

@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter/foundation.dart';
 
 class Navigation {
@@ -6,26 +6,27 @@ class Navigation {
       GlobalKey<NavigatorState>();
 
   static Future<T?> push<T>(BuildContext context, Widget child) {
-    if ([TargetPlatform.android, TargetPlatform.iOS]
-        .contains(defaultTargetPlatform)) {
-      return Navigator.of(
-        context,
-        rootNavigator: true,
-      ).push(
-        MaterialPageRoute(
-          builder: (_) => child,
-        ),
+    if ([
+      TargetPlatform.android,
+      TargetPlatform.iOS,
+    ].contains(defaultTargetPlatform)) {
+      final navigator = Navigator.of(context, rootNavigator: true);
+      final themes = InheritedTheme.capture(
+        from: context,
+        to: navigator.context,
+      );
+      return navigator.push(
+        MaterialPageRoute(builder: (_) => themes.wrap(child)),
       );
     }
 
     // For web, if dialog is already showing, use internal navigation
-    if (Navigator.of(context)
-            .overlay
-            ?.context
+    if (Navigator.of(context).overlay?.context
             .findAncestorWidgetOfExactType<_WebDialog>() !=
         null) {
-      return _webNavigatorKey.currentState!
-          .push(MaterialPageRoute(builder: (_) => child));
+      return _webNavigatorKey.currentState!.push(
+        MaterialPageRoute(builder: (_) => child),
+      );
     }
 
     // Otherwise show the dialog with internal navigation
@@ -105,9 +106,8 @@ class _WebDialogState extends State<_WebDialog>
                   height: double.infinity,
                   child: Navigator(
                     key: Navigation._webNavigatorKey,
-                    onGenerateRoute: (settings) => MaterialPageRoute(
-                      builder: (_) => widget.child,
-                    ),
+                    onGenerateRoute: (settings) =>
+                        MaterialPageRoute(builder: (_) => widget.child),
                   ),
                 ),
               ),

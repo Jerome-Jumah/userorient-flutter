@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter/foundation.dart';
 import 'package:userorient_flutter/src/utilities/build_context_extensions.dart';
 
@@ -10,7 +10,7 @@ class StyledBackButton extends StatelessWidget {
     final bool isDesktop = [
       TargetPlatform.windows,
       TargetPlatform.linux,
-      TargetPlatform.macOS
+      TargetPlatform.macOS,
     ].contains(defaultTargetPlatform);
 
     return Center(
@@ -22,10 +22,7 @@ class StyledBackButton extends StatelessWidget {
             Navigator.of(context).pop();
           }
         },
-        icon: Icon(
-          Icons.arrow_back,
-          color: context.textColor,
-        ),
+        icon: Icon(Icons.arrow_back, color: context.textColor),
       ),
     );
   }

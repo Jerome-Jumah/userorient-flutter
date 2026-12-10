@@ -1,20 +1,14 @@
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/foundation.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:userorient_flutter/src/utilities/build_context_extensions.dart';
 
 class StyledLoadingIndicator extends StatelessWidget {
   final Color? color;
 
-  const StyledLoadingIndicator({
-    super.key,
-    this.color,
-  }) : _isSmall = false;
+  const StyledLoadingIndicator({super.key, this.color}) : _isSmall = false;
 
-  const StyledLoadingIndicator.small({
-    super.key,
-    this.color,
-  }) : _isSmall = true;
+  const StyledLoadingIndicator.small({super.key, this.color}) : _isSmall = true;
 
   final bool _isSmall;
 
