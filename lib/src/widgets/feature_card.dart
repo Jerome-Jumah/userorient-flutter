@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 
@@ -14,17 +14,12 @@ class FeatureCard extends StatelessWidget {
   final bool isShimmer;
   final bool expanded;
 
-  const FeatureCard(
-    this.feature, {
-    super.key,
-    required this.isShimmer,
-  }) : expanded = false;
+  const FeatureCard(this.feature, {super.key, required this.isShimmer})
+    : expanded = false;
 
-  const FeatureCard.full(
-    this.feature, {
-    super.key,
-  })  : isShimmer = false,
-        expanded = true;
+  const FeatureCard.full(this.feature, {super.key})
+    : isShimmer = false,
+      expanded = true;
 
   @override
   Widget build(BuildContext context) {
@@ -42,10 +37,7 @@ class FeatureCard extends StatelessWidget {
       return Container(
         padding: const EdgeInsets.all(12),
         decoration: BoxDecoration(
-          border: Border.all(
-            color: context.borderColor,
-            width: 1.0,
-          ),
+          border: Border.all(color: context.borderColor, width: 1.0),
           borderRadius: BorderRadius.circular(16.0),
         ),
         child: child,
@@ -54,12 +46,7 @@ class FeatureCard extends StatelessWidget {
 
     return GestureDetector(
       onTap: () {
-        Navigation.push(
-          context,
-          CommentsView(
-            feature: feature,
-          ),
-        );
+        Navigation.push(context, CommentsView(feature: feature));
       },
       behavior: HitTestBehavior.translucent,
       child: content,
@@ -67,7 +54,8 @@ class FeatureCard extends StatelessWidget {
   }
 
   Widget _buildWidget(BuildContext context) {
-    final bool isCompleted = feature.labels?.any(
+    final bool isCompleted =
+        feature.labels?.any(
           (label) => label.id == '07d82cf0-51ea-45d5-b274-59edb1b11a20',
         ) ??
         false;
@@ -97,8 +85,8 @@ class FeatureCard extends StatelessWidget {
               color: isCompleted
                   ? context.completedContainerColor
                   : feature.voted
-                      ? context.votedContainerColor
-                      : context.unvotedContainerColor,
+                  ? context.votedContainerColor
+                  : context.unvotedContainerColor,
               borderRadius: BorderRadius.circular(12.0),
             ),
             alignment: Alignment.center,
@@ -175,9 +163,7 @@ class FeatureCard extends StatelessWidget {
                   ),
                 ),
               ],
-              _LabelRow(
-                labels: feature.labels,
-              ),
+              _LabelRow(labels: feature.labels),
               if (!expanded) ...[
                 const SizedBox(height: 10.0),
                 Row(
@@ -261,9 +247,7 @@ class FeatureCard extends StatelessWidget {
 class _LabelRow extends StatelessWidget {
   final List<Label>? labels;
 
-  const _LabelRow({
-    required this.labels,
-  });
+  const _LabelRow({required this.labels});
 
   @override
   Widget build(BuildContext context) {

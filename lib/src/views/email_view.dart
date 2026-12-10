@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:userorient_flutter/src/logic/l10n.dart';
 import 'package:userorient_flutter/src/logic/user_orient.dart';
 import 'package:userorient_flutter/src/utilities/helper_functions.dart';
@@ -14,7 +14,7 @@ class EmailView extends StatefulWidget {
   final bool isRequired;
 
   const EmailView({super.key, required this.content, bool required = false})
-      : isRequired = required;
+    : isRequired = required;
 
   @override
   State<EmailView> createState() => _EmailViewState();
@@ -132,7 +132,9 @@ class _EmailViewState extends State<EmailView> {
                         ),
                       ),
                     )
-                  else if (_isRequired && _controller.text.trim().isEmpty && !_hasInteracted)
+                  else if (_isRequired &&
+                      _controller.text.trim().isEmpty &&
+                      !_hasInteracted)
                     Expanded(
                       child: Padding(
                         padding: const EdgeInsets.only(left: 4),

@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_svg/svg.dart';
 
 import 'package:userorient_flutter/src/logic/l10n.dart';
@@ -82,14 +82,9 @@ class _CommentTextFieldState extends State<CommentTextField> {
                   child: EditableText(
                     controller: _controller,
                     focusNode: _focusNode,
-                    style: TextStyle(
-                      fontSize: 16,
-                      color: context.textColor,
-                    ),
+                    style: TextStyle(fontSize: 16, color: context.textColor),
                     textCapitalization: TextCapitalization.sentences,
-                    inputFormatters: const [
-                      SentenceCapitalizationFormatter(),
-                    ],
+                    inputFormatters: const [SentenceCapitalizationFormatter()],
                     cursorColor: context.textColor,
                     backgroundCursorColor: Colors.transparent,
                     onChanged: (value) {

@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:userorient_flutter/src/logic/l10n.dart';
 import 'package:userorient_flutter/src/logic/user_orient.dart';
 import 'package:userorient_flutter/src/models/collection_mode.dart';
@@ -79,8 +79,9 @@ class FormViewState extends State<FormView> {
         icon: Icon(
           Icons.arrow_upward,
           size: 20,
-          color:
-              _isEmpty ? context.secondaryTextColor : context.buttonTextColor,
+          color: _isEmpty
+              ? context.secondaryTextColor
+              : context.buttonTextColor,
         ),
       );
     }
@@ -169,14 +170,12 @@ class FormViewState extends State<FormView> {
                       '${_controller.text.trim().length}/500',
                       style: TextStyle(
                         fontSize: 14,
-                        fontFeatures: const [
-                          FontFeature.tabularFigures(),
-                        ],
+                        fontFeatures: const [FontFeature.tabularFigures()],
                         color: _controller.text.trim().isEmpty
                             ? context.secondaryTextColor.withValues(alpha: 0.5)
                             : _controller.text.trim().length < 10
-                                ? Colors.red
-                                : context.secondaryTextColor,
+                            ? Colors.red
+                            : context.secondaryTextColor,
                       ),
                     ),
                   ),

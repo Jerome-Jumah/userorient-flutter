@@ -1,8 +1,9 @@
 import 'package:flutter/foundation.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:userorient_flutter/src/utilities/build_context_extensions.dart';
 import 'package:userorient_flutter/src/utilities/navigation.dart';
+import 'package:userorient_flutter/src/views/form_view.dart';
 import 'package:userorient_flutter/userorient_flutter.dart';
 
 void main() {
@@ -40,6 +41,34 @@ void main() {
           ),
         ),
       );
+    });
+  }
+
+  for (final brightness in Brightness.values) {
+    testWidgets('feedback form reads the host Material theme in $brightness', (
+      tester,
+    ) async {
+      final scheme = ColorScheme.fromSeed(
+        seedColor: Colors.green,
+        brightness: brightness,
+      );
+      UserOrient.setTheme(
+        light: UserOrientColors(colorScheme: scheme),
+        dark: UserOrientColors(colorScheme: scheme),
+      );
+      await tester.pumpWidget(
+        MaterialApp(
+          theme: ThemeData(colorScheme: scheme),
+          home: const FormView(),
+        ),
+      );
+      await tester.pumpAndSettle();
+      expect(
+        tester.widget<Scaffold>(find.byType(Scaffold)).backgroundColor,
+        scheme.surface,
+      );
+      expect(find.text('Suggest Feature'), findsOneWidget);
+      expect(tester.takeException(), isNull);
     });
   }
 

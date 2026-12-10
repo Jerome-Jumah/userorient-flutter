@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter/foundation.dart';
 
 class Navigation {
@@ -21,9 +21,8 @@ class Navigation {
     }
 
     // For web, if dialog is already showing, use internal navigation
-    if (Navigator.of(
-          context,
-        ).overlay?.context.findAncestorWidgetOfExactType<_WebDialog>() !=
+    if (Navigator.of(context).overlay?.context
+            .findAncestorWidgetOfExactType<_WebDialog>() !=
         null) {
       return _webNavigatorKey.currentState!.push(
         MaterialPageRoute(builder: (_) => child),
