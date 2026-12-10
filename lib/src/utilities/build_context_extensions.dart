@@ -8,41 +8,61 @@ extension BuildContextX on BuildContext {
   UserOrientColors? get _themeColors =>
       isDark ? UserOrient.theme?.dark : UserOrient.theme?.light;
 
+  ColorScheme? get _colorScheme => _themeColors?.colorScheme;
+
   Color get backgroundColor =>
       _themeColors?.backgroundColor ??
+      _colorScheme?.surface ??
       (isDark ? const Color(0xff1D1D1D) : Colors.white);
 
   Color get textColor =>
-      isDark ? const Color(0xffFAFAFA) : const Color(0xff2A2A2A);
+      _colorScheme?.onSurface ??
+      (isDark ? const Color(0xffFAFAFA) : const Color(0xff2A2A2A));
   Color get secondaryTextColor =>
-      isDark ? const Color(0xffB2B2B2) : const Color(0xffACAEAF);
+      _colorScheme?.onSurfaceVariant ??
+      (isDark ? const Color(0xffB2B2B2) : const Color(0xffACAEAF));
   Color get borderColor =>
-      isDark ? const Color(0xff262626) : const Color(0xffF2F2F2);
+      _colorScheme?.outlineVariant ??
+      (isDark ? const Color(0xff262626) : const Color(0xffF2F2F2));
 
   Color get votedColor =>
-      isDark ? const Color(0xff223027) : const Color(0xffEEFCF2);
+      _colorScheme?.primaryContainer ??
+      (isDark ? const Color(0xff223027) : const Color(0xffEEFCF2));
   Color get unvotedColor =>
-      isDark ? const Color(0xff2C2C2C) : const Color(0xffF7F7F7);
+      _colorScheme?.surfaceContainerLow ??
+      (isDark ? const Color(0xff2C2C2C) : const Color(0xffF7F7F7));
   Color get votedArrowColor =>
-      isDark ? const Color(0xff52DF82) : const Color(0xff52DF82);
+      _colorScheme?.primary ??
+      (isDark ? const Color(0xff52DF82) : const Color(0xff52DF82));
 
   Color get buttonColor =>
       _themeColors?.accentColor ??
+      _colorScheme?.primary ??
       (isDark ? const Color(0xffFAFAFA) : const Color(0xff2A2A2A));
 
   Color get buttonTextColor =>
-      buttonColor.computeLuminance() < 0.5 ? Colors.white : Colors.black;
+      _colorScheme != null && buttonColor == _colorScheme!.primary
+      ? _colorScheme!.onPrimary
+      : buttonColor.computeLuminance() < 0.5
+      ? Colors.white
+      : Colors.black;
 
-  Color get unvotedContainerColor => isDark
-      ? const Color(0xffB2B2B2).withValues(alpha: .1)
-      : const Color(0xffE9EAEE).withValues(alpha: .75);
+  Color get unvotedContainerColor =>
+      _colorScheme?.surfaceContainerHigh ??
+      (isDark
+          ? const Color(0xffB2B2B2).withValues(alpha: .1)
+          : const Color(0xffE9EAEE).withValues(alpha: .75));
   Color get votedContainerColor => buttonColor;
   Color get completedContainerColor =>
-      isDark ? const Color(0xff223027) : const Color(0xffDCF9E6);
+      _colorScheme?.tertiaryContainer ??
+      (isDark ? const Color(0xff223027) : const Color(0xffDCF9E6));
   Color get tabsBackgroundColor =>
-      isDark ? const Color(0xff121212) : const Color(0xffFAFAFA);
+      _colorScheme?.surfaceContainer ??
+      (isDark ? const Color(0xff121212) : const Color(0xffFAFAFA));
   Color get textFieldFillColor =>
-      isDark ? const Color(0xff2A2A2A) : const Color(0xffFAFAFA);
+      _colorScheme?.surfaceContainerLowest ??
+      (isDark ? const Color(0xff2A2A2A) : const Color(0xffFAFAFA));
   Color get skeletonColor =>
-      isDark ? const Color(0xff3D3D3D) : const Color(0xffE9EAEE);
+      _colorScheme?.surfaceContainerHighest ??
+      (isDark ? const Color(0xff3D3D3D) : const Color(0xffE9EAEE));
 }
